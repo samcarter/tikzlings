@@ -4,6 +4,8 @@
 
 ### New
 
+- adding `nose` to the bear to adjust its colour
+
 ### Changed
 
 ### Fixed

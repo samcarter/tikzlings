@@ -35,6 +35,7 @@
 \newif\ifbear@contour
 \newif\ifbear@openmouth
 \newif\ifbear@debug
+\newif\ifbear@nose
 
 \NewHook{tikzlings/bear/background}
 \NewHook{tikzlings/bear/belly}
@@ -68,11 +69,13 @@
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   openmouth/.code     = \bear@openmouthtrue,
   open mouth/.forward to = /bear/openmouth,
+  nose/.code          = \bear@nosetrue
+                        \def\bear@nosecolor{#1},
   3D/.code            = \bear@threeDtrue,
   back/.code          = \bear@backtrue,
   contour/.code       = \bear@contourtrue
-                       \def\bear@contour{#1}
-                       \def\bear@mouth{#1},
+                        \def\bear@contour{#1}
+                        \def\bear@mouth{#1},
   contour/.default    = black,
   outline/.forward to = /bear/contour,
   debug/.code         = \bear@debugtrue,
@@ -183,7 +186,12 @@
     %
     % Muzzle %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     \bear@part@draw[bear@bright] (0, 1.4) ellipse[x radius=0.28, y radius=0.2];
-    \bear@part@draw[bear@bright!60!red] (0, 1.5) ellipse[x radius=0.15, y radius=0.08];
+    %
+    \ifbear@nose
+      \bear@part@draw[\bear@nosecolor] (0, 1.5) ellipse[x radius=0.15, y radius=0.08];  
+    \else
+      \bear@part@draw[bear@bright!60!red] (0, 1.5) ellipse[x radius=0.15, y radius=0.08];
+    \fi
     %
     % Eyes %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     \bear@part@draw[\bear@eyes] (-0.155, 1.7) circle[radius=0.05];
@@ -244,6 +252,9 @@
 %\end{tcblisting}
 %\begin{tcblisting}{title={Mouth colour}}
 %\bear[mouth=red]
+%\end{tcblisting}
+%\begin{tcblisting}{title={Nose colour}}
+%\bear[nose=red]
 %\end{tcblisting}
 %
 % The bear can open its mouth:
