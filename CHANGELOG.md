@@ -4,6 +4,15 @@
 
 ### New
 
+### Changed
+
+### Fixed
+
+
+## [v2.7]
+
+### New
+
 - adding `nose` to the bear to adjust its colour
 
 ### Changed
@@ -218,7 +227,8 @@
 
 ------
 
-[Unreleased]: https://github.com/samcarter/tikzlings/compare/v2.6...HEAD
+[Unreleased]: https://github.com/samcarter/tikzlings/compare/v2.7...HEAD
+[v2.7]: https://github.com/samcarter/tikzlings/compare/v2.6...v2.7
 [v2.6]: https://github.com/samcarter/tikzlings/compare/v2.5...v2.6
 [v2.5]: https://github.com/samcarter/tikzlings/compare/v2.4...v2.5
 [v2.4]: https://github.com/samcarter/tikzlings/compare/v2.3...v2.4
